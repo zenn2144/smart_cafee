@@ -1,0 +1,27 @@
+import streamlit as st
+from styles import load_css
+
+load_css()
+
+st.title("⭐ Order History")
+
+history = st.session_state.get("history",[])
+
+if len(history)==0:
+    st.info("No orders yet")
+
+else:
+
+    for order in history:
+
+        st.markdown("### 🧾 Receipt")
+
+        total=0
+
+        for item in order:
+            st.write(item["item"],"₱",item["price"])
+            total+=item["price"]
+
+        st.success(f"Total Paid: ₱{total}")
+
+        st.divider()
